@@ -1,0 +1,3 @@
+Task: Public Barrel Exports & Library Build (src/index.ts)
+Scope: src/index.ts
+Summary: Exported useJiggle, createJiggleDetector, permission helpers, DEFAULT_JIGGLE_OPTIONS, and all public TypeScript types. Verified Vite ESM build (dist/index.mjs 2.33 kB gzip + .d.ts), oxlint/oxfmt 0 errors, and 22/22 Vitest tests passing at 94.7% coverage.
