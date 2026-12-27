@@ -1,0 +1,3 @@
+Task: Shared Types & Defaults (src/types.ts)
+Scope: src/types.ts
+Summary: Added JigglePermissionState, AccelerationVector, AccelerationSample, JiggleEvent, JiggleDetectorOptions, UseJiggleOptions, UseJiggleReturn, and DEFAULT_JIGGLE_OPTIONS.
