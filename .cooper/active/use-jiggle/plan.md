@@ -5,10 +5,10 @@
   - [x] Sub-task: Create `package.json` with `vue` and `@vueuse/core` peer dependencies, Vite, Vitest (`@vitest/coverage-v8`, `happy-dom`), TypeScript, and Oxc (`oxlint`, `oxfmt`) dev dependencies and scripts (`test`, `test:coverage`, `build`, `lint`, `format`, `typecheck`)
   - [x] Sub-task: Configure `tsconfig.json` (strict mode, ESM, declaration output) and `vite.config.ts` (library mode + Vitest coverage thresholds >80%)
   - [x] Sub-task: Install dependencies (`npm install`) and verify `npm run lint`, `npm run typecheck`, and `CI=true npm test` run cleanly
-- [~] Task: Phase 1 Verification & Checkpoint
+- [x] Task: Phase 1 Verification & Checkpoint [checkpoint: 7823ddd]
 
 ## Phase 2: Pure Signal Engine & Permission Adapter
-- [ ] Task: Shared Types & Defaults (`src/types.ts`)
+- [~] Task: Shared Types & Defaults (`src/types.ts`)
   - [ ] Sub-task: Define `JigglePermissionState`, `JiggleEvent`, `AccelerationSample`, `UseJiggleOptions`, `UseJiggleReturn`, and `DEFAULT_JIGGLE_OPTIONS`
 - [ ] Task: Oscillation & Intensity Signal Engine (`src/detector.ts`)
   - [ ] Sub-task: Write unit tests in `tests/detector.test.ts` covering rapid reversals, single bumps, sub-threshold motion, 3-axis orientation independence, gravity high-pass fallback, normalized intensity, quiet timeout, cooldown suppression, and reset (Red)
