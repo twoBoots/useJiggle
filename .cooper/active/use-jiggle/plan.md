@@ -8,9 +8,9 @@
 - [x] Task: Phase 1 Verification & Checkpoint [checkpoint: 7823ddd]
 
 ## Phase 2: Pure Signal Engine & Permission Adapter
-- [~] Task: Shared Types & Defaults (`src/types.ts`)
-  - [ ] Sub-task: Define `JigglePermissionState`, `JiggleEvent`, `AccelerationSample`, `UseJiggleOptions`, `UseJiggleReturn`, and `DEFAULT_JIGGLE_OPTIONS`
-- [ ] Task: Oscillation & Intensity Signal Engine (`src/detector.ts`)
+- [x] Task: Shared Types & Defaults (`src/types.ts`) (ff2f4fc)
+  - [x] Sub-task: Define `JigglePermissionState`, `JiggleEvent`, `AccelerationSample`, `UseJiggleOptions`, `UseJiggleReturn`, and `DEFAULT_JIGGLE_OPTIONS`
+- [~] Task: Oscillation & Intensity Signal Engine (`src/detector.ts`)
   - [ ] Sub-task: Write unit tests in `tests/detector.test.ts` covering rapid reversals, single bumps, sub-threshold motion, 3-axis orientation independence, gravity high-pass fallback, normalized intensity, quiet timeout, cooldown suppression, and reset (Red)
   - [ ] Sub-task: Implement `createJiggleDetector` in `src/detector.ts` to pass all detector tests (Green)
   - [ ] Sub-task: Refactor `src/detector.ts` and verify >80% coverage and zero Oxc lint warnings (Refactor)
