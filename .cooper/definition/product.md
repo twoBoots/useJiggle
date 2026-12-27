@@ -1,7 +1,7 @@
-# Product Definition: `jgl` (`useJiggle`)
+# Product Definition: `jigggle` (`useJiggle`)
 
 ## Vision
-`jgl` provides a lightweight, reactive Vue 3 composable (`useJiggle`) built on VueUse's device motion / accelerometer utilities to measure and detect when a user jiggles or shakes their phone — the physical mobile counterpart to a mouse rage click or rage shake.
+`jigggle` (repository: `twoBoots/jiggle`) provides a lightweight, reactive Vue 3 composable (`useJiggle`) built on VueUse's device motion / accelerometer utilities to measure and detect when a user jiggles or shakes their phone — the physical mobile counterpart to a mouse rage click or rage shake.
 
 ## Target Audience
 - **Vue 3 & Nuxt Developers**: Teams building mobile web applications who want to detect physical user frustration (rage jiggles) without writing raw accelerometer signal-processing logic.
