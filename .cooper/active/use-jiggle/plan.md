@@ -1,7 +1,7 @@
 # Implementation Plan: `useJiggle` Core Composable (`use-jiggle`)
 
 ## Phase 1: Package Scaffolding & Tooling
-- [ ] Task: Initialize npm package, TypeScript, Vite library build, Vitest, and Oxc
+- [~] Task: Initialize npm package, TypeScript, Vite library build, Vitest, and Oxc
   - [ ] Sub-task: Create `package.json` with `vue` and `@vueuse/core` peer dependencies, Vite, Vitest (`@vitest/coverage-v8`, `happy-dom`), TypeScript, and Oxc (`oxlint`, `oxfmt`) dev dependencies and scripts (`test`, `test:coverage`, `build`, `lint`, `format`, `typecheck`)
   - [ ] Sub-task: Configure `tsconfig.json` (strict mode, ESM, declaration output) and `vite.config.ts` (library mode + Vitest coverage thresholds >80%)
   - [ ] Sub-task: Install dependencies (`npm install`) and verify `npm run lint`, `npm run typecheck`, and `CI=true npm test` run cleanly
