@@ -10,11 +10,11 @@
 ## Phase 2: Pure Signal Engine & Permission Adapter
 - [x] Task: Shared Types & Defaults (`src/types.ts`) (ff2f4fc)
   - [x] Sub-task: Define `JigglePermissionState`, `JiggleEvent`, `AccelerationSample`, `UseJiggleOptions`, `UseJiggleReturn`, and `DEFAULT_JIGGLE_OPTIONS`
-- [~] Task: Oscillation & Intensity Signal Engine (`src/detector.ts`)
-  - [ ] Sub-task: Write unit tests in `tests/detector.test.ts` covering rapid reversals, single bumps, sub-threshold motion, 3-axis orientation independence, gravity high-pass fallback, normalized intensity, quiet timeout, cooldown suppression, and reset (Red)
-  - [ ] Sub-task: Implement `createJiggleDetector` in `src/detector.ts` to pass all detector tests (Green)
-  - [ ] Sub-task: Refactor `src/detector.ts` and verify >80% coverage and zero Oxc lint warnings (Refactor)
-- [ ] Task: SSR-Safe Support & iOS Permission Adapter (`src/permission.ts`)
+- [x] Task: Oscillation & Intensity Signal Engine (`src/detector.ts`) (d8e7f21)
+  - [x] Sub-task: Write unit tests in `tests/detector.test.ts` covering rapid reversals, single bumps, sub-threshold motion, 3-axis orientation independence, gravity high-pass fallback, normalized intensity, quiet timeout, cooldown suppression, and reset (Red)
+  - [x] Sub-task: Implement `createJiggleDetector` in `src/detector.ts` to pass all detector tests (Green)
+  - [x] Sub-task: Refactor `src/detector.ts` and verify >80% coverage and zero Oxc lint warnings (Refactor)
+- [~] Task: SSR-Safe Support & iOS Permission Adapter (`src/permission.ts`)
   - [ ] Sub-task: Write unit tests in `tests/permission.test.ts` covering SSR (`window` undefined), unsupported browsers, standard browsers (`granted`), and iOS `DeviceMotionEvent.requestPermission()` (`prompt` -> `granted` / `denied` / error handling) (Red)
   - [ ] Sub-task: Implement `detectMotionSupport`, `getInitialPermissionState`, and `requestMotionPermission` in `src/permission.ts` (Green)
   - [ ] Sub-task: Refactor `src/permission.ts` and verify >80% coverage and zero Oxc lint warnings (Refactor)
