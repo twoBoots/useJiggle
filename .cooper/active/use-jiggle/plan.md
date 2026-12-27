@@ -21,11 +21,11 @@
 - [x] Task: Phase 2 Verification & Checkpoint [checkpoint: 54dc234]
 
 ## Phase 3: `useJiggle` Composable & Library Build
-- [~] Task: `useJiggle` Vue 3 Composable (`src/useJiggle.ts`)
-  - [ ] Sub-task: Write unit tests in `tests/useJiggle.test.ts` covering `@vueuse/core` `useDeviceMotion` integration, reactive `isJiggling` / `intensity` / `count`, `onJiggle` / `onJiggleStart` / `onJiggleEnd` callbacks, quiet timer expiration, `requestPermission()`, `reset()`, SSR safety, and Vue effect scope disposal cleanup (Red)
-  - [ ] Sub-task: Implement `useJiggle` in `src/useJiggle.ts` wrapping `@vueuse/core`'s `useDeviceMotion` and `tryOnScopeDispose` (Green)
-  - [ ] Sub-task: Refactor `src/useJiggle.ts` and verify >80% coverage and zero Oxc lint warnings (Refactor)
-- [ ] Task: Public Barrel Exports & Library Build (`src/index.ts`)
-  - [ ] Sub-task: Export `useJiggle`, `createJiggleDetector`, `DEFAULT_JIGGLE_OPTIONS`, and all public TypeScript types from `src/index.ts`
-  - [ ] Sub-task: Verify `npm run build` outputs tree-shakeable ESM bundle + `.d.ts` declarations, `npm run lint` passes, and `CI=true npm run test:coverage` exceeds 80% across all modules
-- [ ] Task: Phase 3 Verification & Checkpoint
+- [x] Task: `useJiggle` Vue 3 Composable (`src/useJiggle.ts`) (e40f497)
+  - [x] Sub-task: Write unit tests in `tests/useJiggle.test.ts` covering `@vueuse/core` `useDeviceMotion` integration, reactive `isJiggling` / `intensity` / `count`, `onJiggle` / `onJiggleStart` / `onJiggleEnd` callbacks, quiet timer expiration, `requestPermission()`, `reset()`, SSR safety, and Vue effect scope disposal cleanup (Red)
+  - [x] Sub-task: Implement `useJiggle` in `src/useJiggle.ts` wrapping `@vueuse/core`'s `useDeviceMotion` and `tryOnScopeDispose` (Green)
+  - [x] Sub-task: Refactor `src/useJiggle.ts` and verify >80% coverage and zero Oxc lint warnings (Refactor)
+- [x] Task: Public Barrel Exports & Library Build (`src/index.ts`) (9e16f60)
+  - [x] Sub-task: Export `useJiggle`, `createJiggleDetector`, `DEFAULT_JIGGLE_OPTIONS`, and all public TypeScript types from `src/index.ts`
+  - [x] Sub-task: Verify `npm run build` outputs tree-shakeable ESM bundle + `.d.ts` declarations, `npm run lint` passes, and `CI=true npm run test:coverage` exceeds 80% across all modules
+- [~] Task: Phase 3 Verification & Checkpoint
