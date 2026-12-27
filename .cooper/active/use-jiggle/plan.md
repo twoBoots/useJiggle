@@ -28,4 +28,4 @@
 - [x] Task: Public Barrel Exports & Library Build (`src/index.ts`) (9e16f60)
   - [x] Sub-task: Export `useJiggle`, `createJiggleDetector`, `DEFAULT_JIGGLE_OPTIONS`, and all public TypeScript types from `src/index.ts`
   - [x] Sub-task: Verify `npm run build` outputs tree-shakeable ESM bundle + `.d.ts` declarations, `npm run lint` passes, and `CI=true npm run test:coverage` exceeds 80% across all modules
-- [~] Task: Phase 3 Verification & Checkpoint
+- [x] Task: Phase 3 Verification & Checkpoint [checkpoint: 9942037]
