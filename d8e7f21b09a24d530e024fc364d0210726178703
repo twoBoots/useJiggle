@@ -1,0 +1,3 @@
+Task: Oscillation & Intensity Signal Engine (src/detector.ts)
+Scope: src/detector.ts, tests/detector.test.ts
+Summary: Implemented createJiggleDetector with 3D dot-product direction reversals, rolling window pruning, high-pass gravity fallback, normalized intensity [0,1], cooldown, quiet timeout, and reset. 10/10 tests pass with 91.11% stmt / 90.38% branch / 100% func coverage.
