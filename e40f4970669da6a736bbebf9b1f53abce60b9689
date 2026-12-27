@@ -1,0 +1,3 @@
+Task: useJiggle Vue 3 Composable (src/useJiggle.ts)
+Scope: src/useJiggle.ts, tests/useJiggle.test.ts
+Summary: Implemented useJiggle wrapping @vueuse/core useDeviceMotion and tryOnScopeDispose with reactive state (isJiggling, intensity, count, isSupported, permissionState), requestPermission, reset, quiet timeout, and callbacks. 6/6 tests pass with 100% stmt/line/func coverage (94.7% overall).
