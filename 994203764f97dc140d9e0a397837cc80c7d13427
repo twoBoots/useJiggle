@@ -1,0 +1,13 @@
+Phase 3 Checkpoint Verification
+
+Automated Tests: PASSED
+  Command: npm run typecheck && npm run lint && npm run format:check && CI=true npm run test:coverage && npm run build
+  Result:  3 test files passed, 22/22 tests passed (detector: 10, permission: 6, useJiggle: 6); oxlint/oxfmt/tsc 0 errors; vite build + declarations OK (dist/index.mjs 9.12 kB / 2.33 kB gzip)
+  Coverage: 94.7% statements, 96.87% branches, 100% functions, 94.7% lines (threshold 80%)
+
+Manual Verification: APPROVED
+  Steps presented: Inspect src/useJiggle.ts, tests/useJiggle.test.ts, src/index.ts, and optional test:coverage + build run
+  User response:   (Recommended) Approve Phase 3 verification — checkpoint and finalize track 'use-jiggle'
+
+Outstanding at phase close: No origin remote configured yet (skipped git fetch/push)
+Timestamp: 2026-12-27T13:02:39Z
