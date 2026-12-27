@@ -18,10 +18,10 @@
   - [x] Sub-task: Write unit tests in `tests/permission.test.ts` covering SSR (`window` undefined), unsupported browsers, standard browsers (`granted`), and iOS `DeviceMotionEvent.requestPermission()` (`prompt` -> `granted` / `denied` / error handling) (Red)
   - [x] Sub-task: Implement `detectMotionSupport`, `getInitialPermissionState`, and `requestMotionPermission` in `src/permission.ts` (Green)
   - [x] Sub-task: Refactor `src/permission.ts` and verify >80% coverage and zero Oxc lint warnings (Refactor)
-- [~] Task: Phase 2 Verification & Checkpoint
+- [x] Task: Phase 2 Verification & Checkpoint [checkpoint: 54dc234]
 
 ## Phase 3: `useJiggle` Composable & Library Build
-- [ ] Task: `useJiggle` Vue 3 Composable (`src/useJiggle.ts`)
+- [~] Task: `useJiggle` Vue 3 Composable (`src/useJiggle.ts`)
   - [ ] Sub-task: Write unit tests in `tests/useJiggle.test.ts` covering `@vueuse/core` `useDeviceMotion` integration, reactive `isJiggling` / `intensity` / `count`, `onJiggle` / `onJiggleStart` / `onJiggleEnd` callbacks, quiet timer expiration, `requestPermission()`, `reset()`, SSR safety, and Vue effect scope disposal cleanup (Red)
   - [ ] Sub-task: Implement `useJiggle` in `src/useJiggle.ts` wrapping `@vueuse/core`'s `useDeviceMotion` and `tryOnScopeDispose` (Green)
   - [ ] Sub-task: Refactor `src/useJiggle.ts` and verify >80% coverage and zero Oxc lint warnings (Refactor)
