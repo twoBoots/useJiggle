@@ -14,11 +14,11 @@
   - [x] Sub-task: Write unit tests in `tests/detector.test.ts` covering rapid reversals, single bumps, sub-threshold motion, 3-axis orientation independence, gravity high-pass fallback, normalized intensity, quiet timeout, cooldown suppression, and reset (Red)
   - [x] Sub-task: Implement `createJiggleDetector` in `src/detector.ts` to pass all detector tests (Green)
   - [x] Sub-task: Refactor `src/detector.ts` and verify >80% coverage and zero Oxc lint warnings (Refactor)
-- [~] Task: SSR-Safe Support & iOS Permission Adapter (`src/permission.ts`)
-  - [ ] Sub-task: Write unit tests in `tests/permission.test.ts` covering SSR (`window` undefined), unsupported browsers, standard browsers (`granted`), and iOS `DeviceMotionEvent.requestPermission()` (`prompt` -> `granted` / `denied` / error handling) (Red)
-  - [ ] Sub-task: Implement `detectMotionSupport`, `getInitialPermissionState`, and `requestMotionPermission` in `src/permission.ts` (Green)
-  - [ ] Sub-task: Refactor `src/permission.ts` and verify >80% coverage and zero Oxc lint warnings (Refactor)
-- [ ] Task: Phase 2 Verification & Checkpoint
+- [x] Task: SSR-Safe Support & iOS Permission Adapter (`src/permission.ts`) (7e287a7)
+  - [x] Sub-task: Write unit tests in `tests/permission.test.ts` covering SSR (`window` undefined), unsupported browsers, standard browsers (`granted`), and iOS `DeviceMotionEvent.requestPermission()` (`prompt` -> `granted` / `denied` / error handling) (Red)
+  - [x] Sub-task: Implement `detectMotionSupport`, `getInitialPermissionState`, and `requestMotionPermission` in `src/permission.ts` (Green)
+  - [x] Sub-task: Refactor `src/permission.ts` and verify >80% coverage and zero Oxc lint warnings (Refactor)
+- [~] Task: Phase 2 Verification & Checkpoint
 
 ## Phase 3: `useJiggle` Composable & Library Build
 - [ ] Task: `useJiggle` Vue 3 Composable (`src/useJiggle.ts`)
