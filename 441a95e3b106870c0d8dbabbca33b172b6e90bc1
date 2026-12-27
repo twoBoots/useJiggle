@@ -1,0 +1,3 @@
+Task: Initialize npm package, TypeScript, Vite library build, Vitest, and Oxc
+Scope: package.json, package-lock.json, tsconfig.json, tsconfig.build.json, vite.config.ts, .gitignore, src/index.ts
+Summary: Scaffolded jigggle ESM library package with vue/@vueuse/core peers, Vite library mode, Vitest v8 coverage (>80% thresholds), strict TypeScript, and Oxc (oxlint/oxfmt). Verified typecheck, lint, format:check, test, and build.
