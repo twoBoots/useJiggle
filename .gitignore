@@ -5,3 +5,7 @@
 node_modules/
 dist/
 coverage/
+
+# VitePress Documentation
+docs/.vitepress/cache
+docs/.vitepress/dist
