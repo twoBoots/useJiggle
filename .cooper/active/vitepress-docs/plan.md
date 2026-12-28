@@ -20,7 +20,7 @@
 - [x] Task: Phase 2 Verification & Checkpoint [checkpoint: f7d3d41]
 
 ## Phase 3: Interactive Live Playground & Simulator (TDD)
-- [ ] Task: Jiggle Burst Simulator Helper (`docs/components/simulator.ts`)
+- [~] Task: Jiggle Burst Simulator Helper (`docs/components/simulator.ts`)
   - [ ] Sub-task: Write unit tests in `tests/docs/simulator.test.ts` covering jiggle burst triggering `useJiggle`, single bump non-trigger, and cancellation cleanup (Red)
   - [ ] Sub-task: Implement `simulateJiggleBurst` in `docs/components/simulator.ts` (Green)
   - [ ] Sub-task: Refactor & verify >80% coverage and passing lint/typecheck (Refactor)
