@@ -20,11 +20,11 @@
 - [x] Task: Phase 2 Verification & Checkpoint [checkpoint: f7d3d41]
 
 ## Phase 3: Interactive Live Playground & Simulator (TDD)
-- [~] Task: Jiggle Burst Simulator Helper (`docs/components/simulator.ts`)
-  - [ ] Sub-task: Write unit tests in `tests/docs/simulator.test.ts` covering jiggle burst triggering `useJiggle`, single bump non-trigger, and cancellation cleanup (Red)
-  - [ ] Sub-task: Implement `simulateJiggleBurst` in `docs/components/simulator.ts` (Green)
-  - [ ] Sub-task: Refactor & verify >80% coverage and passing lint/typecheck (Refactor)
-- [ ] Task: Interactive Playground Component (`docs/components/JigglePlayground.vue` & `docs/playground.md`)
+- [x] Task: Jiggle Burst Simulator Helper (`docs/components/simulator.ts`) (7838385)
+  - [x] Sub-task: Write unit tests in `tests/docs/simulator.test.ts` covering jiggle burst triggering `useJiggle`, single bump non-trigger, and cancellation cleanup (Red)
+  - [x] Sub-task: Implement `simulateJiggleBurst` in `docs/components/simulator.ts` (Green)
+  - [x] Sub-task: Refactor & verify >80% coverage and passing lint/typecheck (Refactor)
+- [~] Task: Interactive Playground Component (`docs/components/JigglePlayground.vue` & `docs/playground.md`)
   - [ ] Sub-task: Implement `JigglePlayground.vue` with live `useJiggle` bindings, reactive option controls, iOS permission button, simulated jiggle/bump triggers, intensity meter, event log, and reset action
   - [ ] Sub-task: Register `JigglePlayground` in `docs/.vitepress/theme/index.ts` and create `docs/playground.md`
   - [ ] Sub-task: Verify `npm run docs:build` compiles cleanly with zero SSR or link errors
