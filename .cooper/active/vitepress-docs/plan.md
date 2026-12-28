@@ -1,8 +1,8 @@
 # Implementation Plan: VitePress Documentation Site (`vitepress-docs`)
 
 ## Phase 1: VitePress Foundation & Tech Stack Update
-- [~] Task: Update Tech Stack Definition
-  - [ ] Sub-task: Document VitePress and GitHub Pages in `.cooper/definition/tech-stack.md`
+- [x] Task: Update Tech Stack Definition (3e64698)
+  - [x] Sub-task: Document VitePress and GitHub Pages in `.cooper/definition/tech-stack.md`
 - [ ] Task: Install & Configure VitePress in `docs/`
   - [ ] Sub-task: Add `vitepress` devDependency and `docs:dev`, `docs:build`, `docs:preview` scripts to `package.json`
   - [ ] Sub-task: Add `docs/.vitepress/cache` and `docs/.vitepress/dist` to `.gitignore`
