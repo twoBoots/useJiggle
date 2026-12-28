@@ -11,12 +11,12 @@
 - [x] Task: Phase 1 Verification & Checkpoint [checkpoint: 5e6b620]
 
 ## Phase 2: Documentation Content (Landing, Guides, API, Examples)
-- [~] Task: Author Landing Page & Core Guides
-  - [ ] Sub-task: Write `docs/index.md` (Hero, CTAs, feature highlights)
-  - [ ] Sub-task: Write `docs/guide/getting-started.md` (Installation, peer dependencies, quick start)
-  - [ ] Sub-task: Write `docs/guide/api.md` (Full API reference for `useJiggle`, `createJiggleDetector`, permission helpers, `DEFAULT_JIGGLE_OPTIONS`, and TypeScript types)
-  - [ ] Sub-task: Write `docs/guide/ios-and-ssr.md` (iOS 13+ `requestPermission()` flow, SSR/Nuxt safety, fallback behavior)
-  - [ ] Sub-task: Write `docs/guide/examples.md` (Rage-shake feedback modal, analytics tracking, threshold tuning recipes)
+- [x] Task: Author Landing Page & Core Guides (bf0bec4)
+  - [x] Sub-task: Write `docs/index.md` (Hero, CTAs, feature highlights)
+  - [x] Sub-task: Write `docs/guide/getting-started.md` (Installation, peer dependencies, quick start)
+  - [x] Sub-task: Write `docs/guide/api.md` (Full API reference for `useJiggle`, `createJiggleDetector`, permission helpers, `DEFAULT_JIGGLE_OPTIONS`, and TypeScript types)
+  - [x] Sub-task: Write `docs/guide/ios-and-ssr.md` (iOS 13+ `requestPermission()` flow, SSR/Nuxt safety, fallback behavior)
+  - [x] Sub-task: Write `docs/guide/examples.md` (Rage-shake feedback modal, analytics tracking, threshold tuning recipes)
 - [ ] Task: Phase 2 Verification & Checkpoint
 
 ## Phase 3: Interactive Live Playground & Simulator (TDD)
