@@ -31,7 +31,7 @@
 - [x] Task: Phase 3 Verification & Checkpoint [checkpoint: cc5d521]
 
 ## Phase 4: GitHub Pages Deployment Workflow & Final Verification
-- [~] Task: GitHub Actions Pages Workflow
-  - [ ] Sub-task: Create `.github/workflows/deploy-docs.yml` to build `docs/.vitepress/dist` and deploy via `actions/deploy-pages@v4` on pushes to `main` and `workflow_dispatch`
-  - [ ] Sub-task: Verify full suite (`CI=true npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run docs:build`)
+- [x] Task: GitHub Actions Pages Workflow (7897ab1)
+  - [x] Sub-task: Create `.github/workflows/deploy-docs.yml` to build `docs/.vitepress/dist` and deploy via `actions/deploy-pages@v4` on pushes to `main` and `workflow_dispatch`
+  - [x] Sub-task: Verify full suite (`CI=true npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run docs:build`)
 - [ ] Task: Phase 4 Verification & Checkpoint
