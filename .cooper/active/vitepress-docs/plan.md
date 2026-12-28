@@ -24,14 +24,14 @@
   - [x] Sub-task: Write unit tests in `tests/docs/simulator.test.ts` covering jiggle burst triggering `useJiggle`, single bump non-trigger, and cancellation cleanup (Red)
   - [x] Sub-task: Implement `simulateJiggleBurst` in `docs/components/simulator.ts` (Green)
   - [x] Sub-task: Refactor & verify >80% coverage and passing lint/typecheck (Refactor)
-- [~] Task: Interactive Playground Component (`docs/components/JigglePlayground.vue` & `docs/playground.md`)
-  - [ ] Sub-task: Implement `JigglePlayground.vue` with live `useJiggle` bindings, reactive option controls, iOS permission button, simulated jiggle/bump triggers, intensity meter, event log, and reset action
-  - [ ] Sub-task: Register `JigglePlayground` in `docs/.vitepress/theme/index.ts` and create `docs/playground.md`
-  - [ ] Sub-task: Verify `npm run docs:build` compiles cleanly with zero SSR or link errors
-- [ ] Task: Phase 3 Verification & Checkpoint
+- [x] Task: Interactive Playground Component (`docs/components/JigglePlayground.vue` & `docs/playground.md`) (ca9aff9)
+  - [x] Sub-task: Implement `JigglePlayground.vue` with live `useJiggle` bindings, reactive option controls, iOS permission button, simulated jiggle/bump triggers, intensity meter, event log, and reset action
+  - [x] Sub-task: Register `JigglePlayground` in `docs/.vitepress/theme/index.ts` and create `docs/playground.md`
+  - [x] Sub-task: Verify `npm run docs:build` compiles cleanly with zero SSR or link errors
+- [x] Task: Phase 3 Verification & Checkpoint [checkpoint: cc5d521]
 
 ## Phase 4: GitHub Pages Deployment Workflow & Final Verification
-- [ ] Task: GitHub Actions Pages Workflow
+- [~] Task: GitHub Actions Pages Workflow
   - [ ] Sub-task: Create `.github/workflows/deploy-docs.yml` to build `docs/.vitepress/dist` and deploy via `actions/deploy-pages@v4` on pushes to `main` and `workflow_dispatch`
   - [ ] Sub-task: Verify full suite (`CI=true npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run docs:build`)
 - [ ] Task: Phase 4 Verification & Checkpoint
