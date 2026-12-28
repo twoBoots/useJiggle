@@ -1,10 +1,8 @@
 # Examples & Recipes
 
-Practical patterns for integrating `useJiggle` into Vue 3 applications.
-
 ## Rage-Shake Feedback Modal
 
-Open a bug report or feedback dialog whenever a user vigorously shakes their phone, while respecting iOS permissions:
+Open a bug report dialog on vigorous phone shakes while gating iOS permissions:
 
 ```vue
 <script setup lang="ts">
@@ -41,7 +39,7 @@ const { permissionState, requestPermission } = useJiggle({
 
 ## Analytics & Frustration Tracking
 
-Track shake bursts and total shake duration using `onJiggleStart` and `onJiggleEnd`:
+Track shake bursts and burst duration using `onJiggleStart` and `onJiggleEnd`:
 
 ```ts
 import { useJiggle } from 'jigggle'
@@ -72,7 +70,7 @@ export function useRageShakeAnalytics(track: (name: string, props: Record<string
 
 ## Tuning Sensitivity Thresholds
 
-Adjust `threshold`, `windowMs`, `minReversals`, `cooldownMs`, and `quietTimeoutMs` to fit your gesture feel:
+Adjust `threshold`, `windowMs`, `minReversals`, `cooldownMs`, and `quietTimeoutMs` to match the target gesture:
 
 ### Gentle Wrist Flick (Easy to Trigger)
 
@@ -102,8 +100,8 @@ const jiggle = useJiggle({
 
 | Goal | Adjustment |
 | --- | --- |
-| Require harder shakes | Increase `threshold` (e.g., `12` → `18`) |
-| Require sustained shaking | Increase `minReversals` (e.g., `4` → `6`) |
-| Allow slower back-and-forth motion | Increase `windowMs` (e.g., `600` → `900`) |
-| Prevent rapid repeat triggers | Increase `cooldownMs` (e.g., `1000` → `3000`) |
-| Keep `isJiggling` active longer after stopping | Increase `quietTimeoutMs` (e.g., `350` → `600`) |
+| Require harder shakes | Increase `threshold` (e.g., `12` -> `18`) |
+| Require sustained shaking | Increase `minReversals` (e.g., `4` -> `6`) |
+| Allow slower back-and-forth motion | Increase `windowMs` (e.g., `600` -> `900`) |
+| Prevent rapid repeat triggers | Increase `cooldownMs` (e.g., `1000` -> `3000`) |
+| Keep `isJiggling` active longer after stopping | Increase `quietTimeoutMs` (e.g., `350` -> `600`) |

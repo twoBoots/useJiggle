@@ -31,8 +31,8 @@ Extends `JiggleDetectorOptions` with window injection and lifecycle callbacks:
 | Property | Type | Description |
 | --- | --- | --- |
 | `isJiggling` | `Readonly<Ref<boolean>>` | `true` while an active jiggle burst is ongoing. |
-| `intensity` | `Readonly<Ref<number>>` | Normalized jiggle intensity in `[0, 1]` while jiggling (`0` when idle). |
-| `count` | `Readonly<Ref<number>>` | Total number of detected jiggle bursts since initialization or last `reset()`. |
+| `intensity` | `Readonly<Ref<number>>` | Normalised jiggle intensity in `[0, 1]` while jiggling (`0` when idle). |
+| `count` | `Readonly<Ref<number>>` | Total number of detected jiggle bursts since initialisation or last `reset()`. |
 | `isSupported` | `Readonly<Ref<boolean>>` | Whether `DeviceMotionEvent` is available on the target window. |
 | `permissionState` | `Readonly<Ref<JigglePermissionState>>` | Current motion sensor permission state (`'prompt'`, `'granted'`, `'denied'`, or `'unsupported'`). |
 | `requestPermission` | `() => Promise<JigglePermissionState>` | Requests iOS 13+ `DeviceMotionEvent.requestPermission()` if applicable and updates `permissionState`. |
@@ -124,7 +124,7 @@ function getInitialPermissionState(targetWindow: Window | undefined): JigglePerm
 function requestMotionPermission(targetWindow: Window | undefined): Promise<JigglePermissionState>
 ```
 
-Calls `DeviceMotionEvent.requestPermission()` when present and normalizes the outcome to `'granted'`, `'denied'`, or `'unsupported'`. Catches rejected promises (for example, when called outside a user gesture) and returns `'denied'`.
+Calls `DeviceMotionEvent.requestPermission()` when present and normalises the outcome to `'granted'`, `'denied'`, or `'unsupported'`. Catches rejected promises (for example, when called outside a user gesture) and returns `'denied'`.
 
 ---
 
@@ -149,9 +149,9 @@ export interface AccelerationSample {
 }
 
 export interface JiggleEvent {
-  /** Normalized jiggle intensity in the range [0, 1]. */
+  /** Normalised jiggle intensity in the range [0, 1]. */
   intensity: number
-  /** Total number of detected jiggle bursts since initialization or last reset. */
+  /** Total number of detected jiggle bursts since initialisation or last reset. */
   count: number
   /** Number of qualifying direction reversals in the active rolling window. */
   reversals: number

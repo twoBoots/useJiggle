@@ -174,7 +174,7 @@ onUnmounted(() => {
       <div class="jp-header">
         <div>
           <div class="jp-state-title">
-            {{ isJiggling ? "Jiggling Detected!" : "Idle — Shake or Simulate" }}
+            {{ isJiggling ? "Jiggling Detected!" : "Idle - Shake or Simulate" }}
           </div>
           <div class="jp-pills">
             <span class="jp-pill" :class="isSupported ? 'jp-pill-ok' : 'jp-pill-muted'">

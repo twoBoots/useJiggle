@@ -1,14 +1,14 @@
 # iOS Permissions & SSR
 
-Mobile motion sensors behave differently across iOS Safari, Android browsers, desktop browsers, and server-side rendering (SSR) environments. `useJiggle` handles these differences safely out of the box.
+Motion sensor APIs differ across iOS Safari, Android browsers, desktop browsers, and SSR runtimes. `useJiggle` tracks support and permission state explicitly so components can gate sensor access without throwing.
 
 ## iOS 13+ Permission Flow
 
-Starting with iOS 13, Safari requires an explicit call to `DeviceMotionEvent.requestPermission()` triggered directly inside a **user gesture** (such as a button `@click` handler). Calling it on mount or outside a user interaction will reject and resolve to `'denied'`.
+iOS 13+ Safari requires `DeviceMotionEvent.requestPermission()` to be called directly inside a **user gesture** (such as a button `@click` handler). Calling it on mount or outside a user interaction rejects and resolves to `'denied'`.
 
-`useJiggle` inspects `DeviceMotionEvent.requestPermission` on initialization and sets `permissionState` accordingly:
+`useJiggle` checks `DeviceMotionEvent.requestPermission` on initialisation and sets `permissionState`:
 
-| Environment | Initial `permissionState` | Behavior |
+| Environment | Initial `permissionState` | Behaviour |
 | --- | --- | --- |
 | iOS 13+ Safari (`requestPermission` present) | `'prompt'` | Wait for a button tap and call `requestPermission()`. |
 | Android Chrome / browsers without `requestPermission` | `'granted'` | Motion events stream immediately when `DeviceMotionEvent` is supported. |
@@ -16,7 +16,7 @@ Starting with iOS 13, Safari requires an explicit call to `DeviceMotionEvent.req
 
 ### Recommended Permission Pattern
 
-Render an explicit activation button whenever `permissionState === 'prompt'`, and handle `'denied'` gracefully:
+Render an activation button when `permissionState === 'prompt'`, and display a settings recovery message when `permissionState === 'denied'`:
 
 ```vue
 <script setup lang="ts">
@@ -27,7 +27,7 @@ const { isSupported, permissionState, requestPermission, isJiggling } = useJiggl
 async function enableShake() {
   const result = await requestPermission()
   if (result === 'denied') {
-    // Guide the user to Safari / Site Settings if motion access was declined
+    // Direct the user to Safari / Site Settings to re-enable motion access
     console.warn('Motion sensor permission was denied.')
   }
 }
@@ -49,26 +49,26 @@ async function enableShake() {
 ```
 
 ::: tip HTTPS Requirement
-Modern mobile browsers only expose `DeviceMotionEvent` in **secure contexts** (`https://` or `http://localhost`). When testing over a local Wi-Fi IP on your phone, serve your app over HTTPS.
+Mobile browsers only expose `DeviceMotionEvent` in **secure contexts** (`https://` or `http://localhost`). Serve over HTTPS when testing via a local LAN IP on a phone.
 :::
 
 ## SSR & Nuxt Safety
 
-`useJiggle` guards all `window` and `DeviceMotionEvent` access so it can be imported and called safely during server-side rendering (including Nuxt 3 and VitePress static builds):
+`useJiggle` guards all `window` and `DeviceMotionEvent` access during SSR (including Nuxt 3 and VitePress static builds):
 
-- When `typeof window === 'undefined'` (or `options.window` is `undefined`), `isSupported` initializes to `false` and `permissionState` initializes to `'unsupported'`.
-- `useDeviceMotion` is only invoked when both `targetWindow` and `isSupported.value` are truthy, preventing SSR reference errors or leaked listeners.
-- Calling `requestPermission()` during SSR resolves safely to `'unsupported'`.
+- When `typeof window === 'undefined'` (or `options.window` is `undefined`), `isSupported` initialises to `false` and `permissionState` initialises to `'unsupported'`.
+- `useDeviceMotion` runs only when both `targetWindow` and `isSupported.value` are truthy, preventing SSR reference errors and leaked listeners.
+- Calling `requestPermission()` during SSR resolves to `'unsupported'`.
 
-If you are building a Nuxt app and want `isSupported` and `permissionState` to reflect client capabilities after hydration, initialize `useJiggle()` in a client-capable component or wrap UI indicators that depend on `window.DeviceMotionEvent` in `<ClientOnly>` to avoid hydration mismatches between `'unsupported'` (server) and `'prompt'`/`'granted'` (client).
+In Nuxt apps, wrap UI that depends on `isSupported` or `permissionState` in `<ClientOnly>` to prevent hydration mismatches between `'unsupported'` (server) and `'prompt'`/`'granted'` (client).
 
 ## Gravity-Included Acceleration Fallback
 
-Not all devices populate `DeviceMotionEvent.acceleration` (pure linear acceleration with gravity removed). Some devices only provide `DeviceMotionEvent.accelerationIncludingGravity`, which includes a steady `~9.81 m/s²` gravitational component.
+Some devices omit `DeviceMotionEvent.acceleration` (linear acceleration without gravity) and only populate `DeviceMotionEvent.accelerationIncludingGravity` (which includes a constant `~9.81 m/s²` gravity vector).
 
-`createJiggleDetector()` handles this automatically:
+`createJiggleDetector()` handles both:
 
 1. If `sample.acceleration` has at least one numeric axis (`x`, `y`, or `z`), it is used directly.
-2. Otherwise, if `sample.accelerationIncludingGravity` has numeric axes, the detector applies a high-pass filter (`alpha = 0.8`) to estimate and subtract gravity:
-   - The very first gravity-only sample seeds the baseline gravity estimate and yields `{ x: 0, y: 0, z: 0 }`.
-   - Subsequent samples subtract the smoothed gravity estimate so holding the phone steady at any angle does not trigger false positives.
+2. Otherwise, if `sample.accelerationIncludingGravity` has numeric axes, a high-pass filter (`alpha = 0.8`) estimates and subtracts gravity:
+   - The first gravity-only sample seeds the baseline gravity estimate and outputs `{ x: 0, y: 0, z: 0 }`.
+   - Subsequent samples subtract the smoothed gravity vector so holding the phone steady at any angle does not trigger false positives.

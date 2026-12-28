@@ -1,10 +1,10 @@
 # Getting Started
 
-`jigggle` provides the `useJiggle` Vue 3 composable and the framework-agnostic `createJiggleDetector` engine for detecting intentional phone jiggles (physical rage shakes) via the Web `DeviceMotionEvent` API.
+`jigggle` exports the `useJiggle` Vue 3 composable and the framework-agnostic `createJiggleDetector` engine for detecting phone jiggles (physical rage shakes) via `DeviceMotionEvent`.
 
 ## Installation
 
-Install `jigggle` along with its peer dependencies `vue` and `@vueuse/core`:
+Install `jigggle` with its peer dependencies (`vue` and `@vueuse/core`):
 
 ::: code-group
 
@@ -31,7 +31,7 @@ yarn add jigggle @vueuse/core vue
 
 ## Quick Start
 
-Call `useJiggle()` inside a Vue `<script setup>` block to reactively observe device jiggles, intensity, and iOS motion permission state:
+Call `useJiggle()` inside `<script setup>` to track jiggle state, intensity, and iOS motion permission:
 
 ```vue
 <script setup lang="ts">
@@ -71,17 +71,17 @@ const {
 
 ## How Detection Works
 
-Unlike naive shake detectors that trigger on any acceleration spike above a threshold, `useJiggle` tracks **oscillation reversals**:
+`useJiggle` tracks **oscillation reversals** rather than single magnitude spikes:
 
-1. Each `DeviceMotionEvent` sample is converted to linear acceleration (`acceleration`, or high-pass filtered `accelerationIncludingGravity` when linear acceleration is unavailable).
-2. Samples whose 3D Euclidean magnitude (`Math.hypot(x, y, z)`) meets or exceeds `threshold` (default `12` m/s²) are evaluated against the previous peak vector.
-3. When the acceleration vector reverses direction (negative dot product with the previous peak), a reversal is recorded in a rolling `windowMs` window (default `600` ms).
-4. Once `minReversals` (default `4`) reversals accumulate within the window (and outside `cooldownMs`, default `1000` ms), `isJiggling` transitions to `true`, `count` increments, and `intensity` is computed in `[0, 1]`.
-5. After `quietTimeoutMs` (default `350` ms) with no qualifying peak, `isJiggling` returns to `false`, `intensity` resets to `0`, and `onJiggleEnd` fires.
+1. Each `DeviceMotionEvent` sample resolves to linear acceleration (`acceleration`, or high-pass filtered `accelerationIncludingGravity` when linear acceleration is unavailable).
+2. Samples with 3D Euclidean magnitude (`Math.hypot(x, y, z)`) at or above `threshold` (default `12` m/s²) are compared against the previous peak vector.
+3. A negative dot product with the previous peak records a direction reversal inside the rolling `windowMs` interval (default `600` ms).
+4. Once `minReversals` (default `4`) accumulate within the window and outside `cooldownMs` (default `1000` ms), `isJiggling` becomes `true`, `count` increments, and `intensity` updates in `[0, 1]`.
+5. After `quietTimeoutMs` (default `350` ms) without a qualifying peak, `isJiggling` returns to `false`, `intensity` resets to `0`, and `onJiggleEnd` fires.
 
 ## Next Steps
 
-- Explore all options, helpers, and TypeScript types in the [API Reference](/guide/api).
-- Learn how to handle Safari's permission prompt and Nuxt/SSR in [iOS Permissions & SSR](/guide/ios-and-ssr).
-- See real-world patterns in [Examples & Recipes](/guide/examples).
-- Experiment directly in your browser using the [Live Playground](/playground).
+- [API Reference](/guide/api) - options, helpers, and TypeScript types
+- [iOS Permissions & SSR](/guide/ios-and-ssr) - Safari permission prompts, Nuxt/SSR guards, and gravity fallback
+- [Examples & Recipes](/guide/examples) - feedback modal, analytics tracking, and threshold presets
+- [Live Playground](/playground) - test live sensors or desktop simulation
