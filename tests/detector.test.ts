@@ -234,4 +234,30 @@ describe("createJiggleDetector", () => {
     expect(res.triggered).toBe(false);
     expect(detector.getState().count).toBe(0);
   });
+
+  it("should update intensity during sustained jiggling without re-incrementing count", () => {
+    const detector = createJiggleDetector();
+
+    // Trigger initial jiggle
+    for (let i = 0; i < 5; i++) {
+      detector.push({
+        acceleration: { x: i % 2 === 0 ? 15 : -15, y: 0, z: 0 },
+        timestamp: 100 + i * 50,
+      });
+    }
+    const initialIntensity = detector.getState().intensity;
+    expect(detector.getState().isJiggling).toBe(true);
+    expect(detector.getState().count).toBe(1);
+
+    // Continue jiggling harder while already active
+    const next = detector.push({
+      acceleration: { x: -35, y: 0, z: 0 },
+      timestamp: 360,
+    });
+    expect(next.started).toBe(false);
+    expect(next.triggered).toBe(false);
+    expect(next.event).not.toBeNull();
+    expect(detector.getState().count).toBe(1);
+    expect(detector.getState().intensity).toBeGreaterThanOrEqual(initialIntensity);
+  });
 });

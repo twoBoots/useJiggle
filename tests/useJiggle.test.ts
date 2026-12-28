@@ -204,4 +204,46 @@ describe("useJiggle", () => {
     }
     expect(state.count.value).toBe(1);
   });
+
+  it("should still end jiggle after quietTimeoutMs even when continuous stillness events arrive at 50Hz+", async () => {
+    const onJiggleEnd = vi.fn();
+    const scope = effectScope();
+    const state = scope.run(() => useJiggle({ quietTimeoutMs: 300, onJiggleEnd }))!;
+
+    // Trigger jiggle
+    for (let i = 0; i < 5; i++) {
+      vi.advanceTimersByTime(60);
+      dispatchMotion(window, {
+        acceleration: { x: i % 2 === 0 ? 20 : -20, y: 0, z: 0 },
+      });
+      await nextTick();
+    }
+    expect(state.isJiggling.value).toBe(true);
+
+    // Stream continuous stillness events every 20ms for 360ms (exceeding 300ms quietTimeoutMs)
+    for (let i = 0; i < 18; i++) {
+      vi.advanceTimersByTime(20);
+      dispatchMotion(window, {
+        acceleration: { x: 0, y: 0, z: 0 },
+      });
+      await nextTick();
+    }
+
+    expect(state.isJiggling.value).toBe(false);
+    expect(state.intensity.value).toBe(0);
+    expect(onJiggleEnd).toHaveBeenCalledTimes(1);
+
+    scope.stop();
+  });
+
+  it("should handle explicit undefined window (SSR) without throwing", async () => {
+    const scope = effectScope();
+    const state = scope.run(() => useJiggle({ window: undefined }))!;
+
+    expect(state.isSupported.value).toBe(false);
+    expect(state.permissionState.value).toBe("unsupported");
+    expect(await state.requestPermission()).toBe("unsupported");
+
+    scope.stop();
+  });
 });

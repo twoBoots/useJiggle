@@ -74,7 +74,7 @@ export function useJiggle(options: UseJiggleOptions = {}): UseJiggleReturn {
         options.onJiggle?.(result.event);
       }
 
-      if (isJiggling.value) {
+      if (isJiggling.value && result.event !== null) {
         scheduleQuietCheck();
       }
     });
