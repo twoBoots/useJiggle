@@ -17,7 +17,7 @@
   - [x] Sub-task: Write `docs/guide/api.md` (Full API reference for `useJiggle`, `createJiggleDetector`, permission helpers, `DEFAULT_JIGGLE_OPTIONS`, and TypeScript types)
   - [x] Sub-task: Write `docs/guide/ios-and-ssr.md` (iOS 13+ `requestPermission()` flow, SSR/Nuxt safety, fallback behavior)
   - [x] Sub-task: Write `docs/guide/examples.md` (Rage-shake feedback modal, analytics tracking, threshold tuning recipes)
-- [ ] Task: Phase 2 Verification & Checkpoint
+- [x] Task: Phase 2 Verification & Checkpoint [checkpoint: f7d3d41]
 
 ## Phase 3: Interactive Live Playground & Simulator (TDD)
 - [ ] Task: Jiggle Burst Simulator Helper (`docs/components/simulator.ts`)
