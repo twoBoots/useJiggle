@@ -8,7 +8,7 @@
   - [x] Sub-task: Add `docs/.vitepress/cache` and `docs/.vitepress/dist` to `.gitignore`
   - [x] Sub-task: Create `docs/.vitepress/config.ts` with `base: '/useJiggle/'`, navigation, sidebar, and Vite alias for `jigggle`
   - [x] Sub-task: Create `docs/.vitepress/theme/index.ts` extending VitePress `DefaultTheme`
-- [ ] Task: Phase 1 Verification & Checkpoint
+- [x] Task: Phase 1 Verification & Checkpoint [checkpoint: 5e6b620]
 
 ## Phase 2: Documentation Content (Landing, Guides, API, Examples)
 - [ ] Task: Author Landing Page & Core Guides
