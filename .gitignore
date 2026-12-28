@@ -1,2 +1,7 @@
 # Troop Worktrees
 .worktrees/
+
+# Dependencies & Build Output
+node_modules/
+dist/
+coverage/
