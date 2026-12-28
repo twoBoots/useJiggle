@@ -11,7 +11,7 @@
 - [x] Task: Phase 1 Verification & Checkpoint [checkpoint: 5e6b620]
 
 ## Phase 2: Documentation Content (Landing, Guides, API, Examples)
-- [ ] Task: Author Landing Page & Core Guides
+- [~] Task: Author Landing Page & Core Guides
   - [ ] Sub-task: Write `docs/index.md` (Hero, CTAs, feature highlights)
   - [ ] Sub-task: Write `docs/guide/getting-started.md` (Installation, peer dependencies, quick start)
   - [ ] Sub-task: Write `docs/guide/api.md` (Full API reference for `useJiggle`, `createJiggleDetector`, permission helpers, `DEFAULT_JIGGLE_OPTIONS`, and TypeScript types)
