@@ -34,4 +34,4 @@
 - [x] Task: GitHub Actions Pages Workflow (7897ab1)
   - [x] Sub-task: Create `.github/workflows/deploy-docs.yml` to build `docs/.vitepress/dist` and deploy via `actions/deploy-pages@v4` on pushes to `main` and `workflow_dispatch`
   - [x] Sub-task: Verify full suite (`CI=true npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run docs:build`)
-- [ ] Task: Phase 4 Verification & Checkpoint
+- [x] Task: Phase 4 Verification & Checkpoint [checkpoint: 66f0f2f]
