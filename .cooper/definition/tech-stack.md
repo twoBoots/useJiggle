@@ -17,3 +17,7 @@
 ## Build & CI/CD
 - **Package Manager**: npm
 - **CI System**: GitHub Actions
+
+## Documentation & Hosting
+- **Documentation Framework**: VitePress (`docs/`)
+- **Hosting**: GitHub Pages (deployed via GitHub Actions)
