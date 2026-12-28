@@ -21,7 +21,7 @@ describe("simulateJiggleBurst", () => {
     vi.restoreAllMocks();
   });
 
-  it("triggers useJiggle detection when invoked in jiggle mode", async () => {
+  it("should trigger useJiggle detection when invoked in jiggle mode", async () => {
     const scope = effectScope();
     const state = scope.run(() => useJiggle())!;
 
@@ -40,7 +40,7 @@ describe("simulateJiggleBurst", () => {
     scope.stop();
   });
 
-  it("does not trigger useJiggle detection when invoked in bump mode", async () => {
+  it("should not trigger useJiggle detection when invoked in bump mode", async () => {
     const scope = effectScope();
     const state = scope.run(() => useJiggle())!;
 
@@ -59,7 +59,7 @@ describe("simulateJiggleBurst", () => {
     scope.stop();
   });
 
-  it("cancels pending impulses when the cleanup function is called early", () => {
+  it("should cancel pending impulses when the cleanup function is called early", () => {
     const listener = vi.fn();
     window.addEventListener("devicemotion", listener);
 
